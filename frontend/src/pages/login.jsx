@@ -45,6 +45,7 @@ function Login() {
                 <label htmlFor="password" className="block text-gray-700 font-medium mb-2">Password</label>
                 <input type="password" placeholder="Enter your password" required name="password" onChange={handlechange} className="text-gray-700 border gray rounded-md w-full font-medium mb"/>
                 <br /><br />
+                
                 <button type="submit" className="w-full bg-blue-700 font-bold text-white p-3 rounded-2xl hover:bg-blue-900">Login</button>
 
                 <p className="text-center text-gray-600 mt-5">

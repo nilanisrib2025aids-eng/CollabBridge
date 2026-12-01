@@ -1,3 +1,4 @@
+const bcrypt=require("bcrypt")
 const User = require("../models/student")
 
 const studentLogin = async(req,res)=>{
@@ -10,8 +11,8 @@ const studentLogin = async(req,res)=>{
                 message:"No email Exsit"
             });
         }
-
-        if(!password){
+        const validpassword=await bcrypt.compare(password,user.password)
+        if(!validpassword){
             return res.status(400).json({
                 success:false,
                 message:"Password Incorrect"
@@ -39,13 +40,8 @@ const studentLogin = async(req,res)=>{
 const studentRegister = async(req, res) =>{
     try{
         const { name, email, password, department, preferredArea, college} = req.body
-        
-        if(!name || !email || !password || !department || !preferredArea || !college){
-            return res.status(400).json({
-                success:false,
-                message:"Every feild required"
-            })
-        }
+        const hashedpassword= await bcrypt.hash(password,10)
+
         const existinguser=await User.findOne({email})
         if(existinguser){
             return res.status(409).json({
@@ -57,7 +53,7 @@ const studentRegister = async(req, res) =>{
         const data = new User({
             name,
             email,
-            password,
+            password:hashedpassword,
             preferredArea,
             college,
             department

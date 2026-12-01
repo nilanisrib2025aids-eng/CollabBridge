@@ -1,36 +1,133 @@
-
-import { Link, useNavigate } from 'react-router-dom'
-import Navbar from '../components/navbar'
-
 function Home() {
     return (
-        <div className="min-h-screen bg-gray-100">
-            <Navbar />
-            <div style={{ textAlign: 'center', padding: '50px' }}>
-                <h1 className="text-3xl sm:text-5xl font-bold text-blue-900 mb-5">Build Projects Together, Grow Together.</h1>
-                <p className="text-gray-700 text-base sm:text-lg mb-6">
-                    Connect with students from different colleges.
-                    Share your project ideas, and find your teammates.
-                </p>
-                <Link to={"/register"} className="inline-block bg-blue-800 text-white px-6 py-3 rounded-lg hover:bg-green-900">Get Started</Link>
-            </div>
-            <div>
-                <h2 className="text-3xl font-bold text-center text-blue-900 mb-8">How It Works</h2>
-                <h3 className="bg-white p-6 rounded-xl shadow-md text-center text-xl font-bold text-blue-800 mb-3">1. Create Your Profile</h3>
-                <h3 className="bg-white p-6 rounded-xl shadow-md text-center text-xl font-bold text-blue-800 mb-3">2. Explore Projects</h3>
-                <h3 className="bg-white p-6 rounded-xl shadow-md text-center text-xl font-bold text-blue-800 mb-3">3. Build Your Team</h3>
-            </div>
-            <div>
-                <h2 className="text-3xl font-bold text-center text-blue-900 mb-8">Our Features</h2>
-                <p className="bg-white p-6 rounded-xl shadow-md text-center text-xl font-bold text-blue-800 mb-3">Cross College Collaboration</p>
-                <p className="bg-white p-6 rounded-xl shadow-md text-center text-xl font-bold text-blue-800 mb-3">Project Sharing</p>
-                <p className="bg-white p-6 rounded-xl shadow-md text-center text-xl font-bold text-blue-800 mb-3">Team Formation</p>
-                <p className="bg-white p-6 rounded-xl shadow-md text-center text-xl font-bold text-blue-800 mb-3">Preferred Location Selection</p>
-            </div>
-            <footer className="bg-blue-900 text-white text-center p-5">
-                <p>CollabBridge - Connecting Ideas, Creating Teams</p>
-            </footer>
+        <div className="bg-gray-100 h-screen">
+
+            <div className="bg-blue-900 text-white p-5">
+                <h2 className="text-2xl font-bold mb-2">
+                    CollabBridge
+                </h2>
+
+            <nav>
+                <a href="/" className="mr-3">Home</a>
+                <a href="#how" className="mr-3">How It Works</a>
+                <a href="#features" className="mr-3">Features</a>
+                <a href="/login" className="mr-3">Login</a>
+                <a href="/register">Register</a>
+            </nav>
         </div>
+
+        <div className="text-center p-16">
+            <h1 className="text-4xl font-bold text-blue-900 mb-5">
+                Have an Idea? Find Your Team!
+            </h1>
+
+            <p className="text-lg text-gray-700 mb-6">
+                Connect with students from different colleges,
+                share project ideas and build projects together.
+            </p>
+
+            <a href="/exploreproject">
+                <button className="bg-blue-700 text-white px-8 py-3 rounded-lg">
+                    Get Started
+                </button>
+            </a>
+        </div>
+
+        <div id="how" className="text-center p-5">
+            <h2 className="text-3xl font-bold text-blue-900 mb-6">
+                How It Works
+            </h2>
+
+            <div className="bg-white p-6 mb-7 rounded-lg shadow-2xl">
+                <h3 className="text-xl font-bold text-blue-700">
+                    1. Create Your Profile
+                </h3>
+                <p className="text-gray-600 mt-2">
+                    Register and share your skills and interests.
+                </p>
+            </div>
+
+            <div className="bg-white p-6 mb-7 rounded-lg shadow-2xl">
+                <h3 className="text-xl font-bold text-blue-700">
+                    2. Explore Projects
+                </h3>
+                <p className="text-gray-600 mt-2">
+                    Discover projects posted by students.
+                </p>
+            </div>
+
+            <div className="bg-white p-6 mb-7 rounded-lg shadow-2xl">
+                <h3 className="text-xl font-bold text-blue-700">
+                    3. Connect & Collaborate
+                </h3>
+                <p className="text-gray-600 mt-2">
+                    Connect with students and build your team.
+                </p>
+            </div>
+        </div>
+
+        <div id="features" className="text-center p-8">
+            <h2 className="text-3xl font-bold text-blue-900 mb-6">
+                Our Features
+            </h2>
+
+            <div className="flex justify-center gap-5 flex-wrap">
+
+                <div className="bg-white p-6 rounded-lg shadow-2xl">
+                    <h3 className="text-lg font-bold text-blue-700">
+                        Find Teammates
+                    </h3>
+                    <p className="text-gray-600 mt-2">
+                        Find students with similar interests.
+                    </p>
+            </div>
+
+          <div className="bg-white p-6 rounded-lg shadow-2xl">
+            <h3 className="text-lg font-bold text-blue-700">
+              Share Ideas
+            </h3>
+            <p className="text-gray-600 mt-2">
+              Share your project ideas with others.
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg shadow-2xl">
+            <h3 className="text-lg font-bold text-blue-700">
+              Connect Colleges
+            </h3>
+            <p className="text-gray-600 mt-2">
+              Connect with students across colleges.
+            </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg shadow-2xl">
+            <h3 className="text-lg font-bold text-blue-700">
+              Team Collaboration
+            </h3>
+            <p className="text-gray-600 mt-2">
+              Work together and build projects.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <div className="text-center p-8">
+        <h2 className="text-3xl font-bold text-blue-900 mb-4">
+          Why CollabBridge?
+        </h2>
+
+        <p className="text-gray-700">
+          Bringing student ideas and talents together
+          to create something amazing.
+        </p>
+      </div>
+
+      <div className="bg-blue-900 text-white text-center p-5">
+        <p className="mt-2">Connect. Collaborate. Create.</p>
+      </div>
+
+    </div>
     )
 }
 
