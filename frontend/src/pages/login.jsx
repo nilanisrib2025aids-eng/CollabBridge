@@ -24,8 +24,9 @@ function Login() {
         try{
             const response=await API.post("/api/students/login",logindata)
             if(response.data.success===true){
+                localStorage.setItem("token",response.data.token)
                 alert("Login Successful");
-                navigate("/",{state:response.data.message})
+                navigate("/admin/userdetails",{state:response.data.message})
             }
         }
         catch(error){

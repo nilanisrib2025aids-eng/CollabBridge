@@ -1,6 +1,7 @@
 const bcrypt=require("bcrypt")
 const User = require("../models/student")
-
+const dotenv=require("dotenv")
+const jwt=require("jsonwebtoken")
 const studentLogin = async(req,res)=>{
     try{
         const { email, password } = req.body;
@@ -19,22 +20,36 @@ const studentLogin = async(req,res)=>{
             })
         }
 
+        const token=jwt.sign(
+            {
+                id:user._id,
+                role:"student"
+            },
+            process.env.JWT_SECRET,{
+                expiresIn:"1d"
+            }
+        );
+
         res.status(200).json({
             success:true,
             message:"Login Successfull",
-            user:({
+            user:{
                 id:user._id,
                 name:user.name,
                 email:user.email,
-                password:user.password,
                 preferredArea:user.preferredArea,
                 college:user.college,
                 department:user.department
-            })
+            },
+            token:token
         })
 
     }catch(error){
-        console.log(response.data.user)
+        console.log(error)
+        res.status(500).json({
+            success:false,
+            message:error.message
+        })
     }
 }
 const studentRegister = async(req, res) =>{
@@ -75,4 +90,21 @@ const studentRegister = async(req, res) =>{
     }
 }
 
-module.exports = {studentRegister, studentLogin}
+const getUsers = async(req,res) => {
+    try{
+        const students = await User.find().select("-password")
+        res.status(200).json({
+            success: true,
+            message: "data fetched",
+            data: students
+        })
+    } catch(error){
+        res.status(500).json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+
+module.exports = {studentRegister, studentLogin, getUsers}

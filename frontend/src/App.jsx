@@ -6,14 +6,22 @@ import Register from './pages/register'
 import Login from './pages/login'
 import ExploreProject from './pages/exploreProject'
 
+import AdminDashboard from './pages/admin/admindashboard'
+import Userdetails from './pages/admin/userdetails'
+import Admin from './pages/admin/adminlayout'
+
 function App() {
     return (
-        <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/exploreproject" element={<ExploreProject/>}/>
-        </Routes>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/exploreproject" element={<ExploreProject/>}/>
+                <Route path="/admin" element={<Admin/>}>
+                    <Route path="dashboard" element={<AdminDashboard/>}/>
+                    <Route path="userdetails" element={<Userdetails/>}/>
+                </Route>
+            </Routes>
         
     )
 }
