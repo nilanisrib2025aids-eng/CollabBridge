@@ -1,6 +1,6 @@
 function AdminDashboard() {
     return ( 
-        <div>Admin Dashboard Page</div>
+        <div>Admin Dashboard Page!!</div>
      );
 }
 
