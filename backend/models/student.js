@@ -30,6 +30,10 @@ const studentSchema=new mongoose.Schema({
         type:String,
         required:true,
         minlength:[3,"Must be length of 3"]
+    },
+    role:{
+        type:String,
+        default:"student"
     }
 })
 
