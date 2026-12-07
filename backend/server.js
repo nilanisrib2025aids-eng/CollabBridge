@@ -11,11 +11,13 @@ connectDB()
 const studentRoutes = require("./routes/studentRoutes")
 const authRoutes=require("./routes/authRoutes")
 const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware")
+const limiter = require("./middleware/ratelimitmiddleware")
 
 app.use(express.json())
 
-app.use("/api/students", studentRoutes);
-app.use("/api/auth",authRoutes)
+app.use(limiter)
+app.use("/api/students",limiter, studentRoutes);
+app.use("/api/auth",limiter,authRoutes)
 
 app.get("/api/get",(req,res)=>{
     res.status(200).json({
