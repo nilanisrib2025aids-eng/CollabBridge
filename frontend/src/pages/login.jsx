@@ -28,7 +28,7 @@ function Login() {
                 localStorage.setItem("token",response.data.token)
                 const decode=jwtDecode(response.data.token)
                 if(decode.role==="admin"){
-                    alert("Login Successful!!");
+                    alert("Login Successful!");
                     navigate("/admin/userdetails",{state:response.data.message})
                 }
                 else{
