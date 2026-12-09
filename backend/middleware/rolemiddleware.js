@@ -9,7 +9,7 @@ const authorizedrole=(...allowedRoles)=>{
         if(!allowedRoles.includes(req.user.role)){
             return res.status(403).json({
                 success:false,
-                message:"you don't have permission to access this resource"
+                message:"you don't have permission to access this resource..."
             })
         }
         next();
