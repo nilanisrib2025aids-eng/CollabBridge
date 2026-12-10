@@ -10,6 +10,7 @@ import AdminDashboard from './pages/admin/admindashboard'
 import Userdetails from './pages/admin/userdetails'
 import Admin from './pages/admin/adminlayout'
 import Profile from './pages/profile'
+import CreateProject from './pages/CreateProject'
 
 function App() {
     return (
@@ -23,6 +24,7 @@ function App() {
                     <Route path="userdetails" element={<Userdetails/>}/>
                 </Route>
                 <Route path="/profile" element={<Profile/>}/>
+                <Route path="/createproject" element={<CreateProject/>}/>
             </Routes>
         
     )

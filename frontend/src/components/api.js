@@ -1,5 +1,5 @@
 import axios from "axios"
 const API= axios.create({
-    baseURL:"https://collab-bridge-f43j.vercel.app/"
+    baseURL:"http://localhost:8000"
 })
 export default API;

@@ -12,12 +12,13 @@ const studentRoutes = require("./routes/studentRoutes")
 const authRoutes=require("./routes/authRoutes")
 const errorhandlingmiddleware = require("./middleware/errorhandlingmiddleware")
 const limiter = require("./middleware/ratelimitmiddleware")
+const projectRoutes = require("./routes/projectRoutes");
 
 app.use(express.json())
 
 const allowedorigins=[
     "http://localhost:5173",
-    "https://frontend-kappa-green-nyeqbtonby.vercel.app"
+    "https://collab-bridge-5wdz.vercel.app"
 ]
 
 const corsOptions={
@@ -40,8 +41,11 @@ app.use(cors(corsOptions))
 app.use(express.json())
 
 app.use(limiter)
-app.use("/api/students",limiter, studentRoutes);
-app.use("/api/auth",limiter,authRoutes)
+app.use("/api/students",studentRoutes);
+app.use("/api/auth",authRoutes);
+app.use("/api/projects", projectRoutes);
+
+
 
 app.get("/api/get",(req,res)=>{
     res.status(200).json({

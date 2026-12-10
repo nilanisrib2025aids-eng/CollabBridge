@@ -9,10 +9,14 @@ function Home() {
 
             <nav>
                 <a href="/" className="mr-3">Home</a>
+                <a href="/exploreproject" className="mr-3">Explore Project</a>
+                <a href="/createproject" className="mr-3">Create Project</a>
                 <a href="#how" className="mr-3">How It Works</a>
                 <a href="#features" className="mr-3">Features</a>
                 <a href="/login" className="mr-3">Login</a>
                 <a href="/register">Register</a>
+                
+
             </nav>
         </div>
 
