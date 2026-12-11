@@ -22,7 +22,7 @@ function Home() {
 
         <div className="text-center p-16">
             <h1 className="text-4xl font-bold text-blue-900 mb-5">
-                Have an Idea? Find Your Team!
+                Have an Idea?Find Your Team!
             </h1>
 
             <p className="text-lg text-gray-700 mb-6">
@@ -118,7 +118,7 @@ function Home() {
 
       <div className="text-center p-8">
         <h2 className="text-3xl font-bold text-blue-900 mb-4">
-          Why CollabBridge?
+          Why CollabBridge??
         </h2>
 
         <p className="text-gray-700">

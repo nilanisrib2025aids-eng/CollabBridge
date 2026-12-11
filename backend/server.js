@@ -58,6 +58,6 @@ app.use(errorhandlingmiddleware)
 
 app.listen(8000,()=>{
     console.log("Backend running on the port 8000")
-    console.log("Running")
+    console.log("Running...")
 
 })
